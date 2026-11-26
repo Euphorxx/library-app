@@ -1,0 +1,85 @@
+const myLibrary = [];
+
+function Book(title, author, pages, status) {
+    if (!new.target) {
+        throw Error("You must use the 'new' operator to call the constructor");
+    }
+
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.status =  status
+};
+
+const addBtn = document.querySelector('#add-btn');
+
+function addBookToLibrary() {
+    addBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        const title = document.querySelector('#title');
+        const author = document.querySelector('#author');
+        const pages = document.querySelector('#pages');
+        const checkbox = document.querySelector('#status');
+        const status = checkbox.checked ? 'Read' : 'Not Read';
+        title.value = title.value.trim();
+        author.value = author.value.trim();
+        if (title.value.length > 1 && author.value.length > 1 && pages.value > 0 ) {
+            const book = new Book(title.value,author.value,pages.value,status);
+            myLibrary.push(book);
+            book.UUID = crypto.randomUUID();
+            displayBook();
+            resetFormValues();
+        } else
+            {alert('Please enter valid inputs')};
+    })
+};
+
+const cardWrapper = document.querySelector('.cards-section');
+
+function displayBook() {
+    resetDisplay();
+
+    for (let i = 0; i < myLibrary.length; i++) {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        cardWrapper.appendChild(card);
+
+        const title = document.createElement('p');
+        card.appendChild(title);
+        title.textContent = myLibrary[i].title;
+
+        const author = document.createElement('p');
+        card.appendChild(author);
+        author.textContent = myLibrary[i].author;
+
+        const pages = document.createElement('p');
+        card.appendChild(pages);
+        pages.textContent = myLibrary[i].pages;
+
+        const status = document.createElement('p');
+        card.appendChild(status);
+        status.textContent = myLibrary[i].status;
+    }
+}
+
+function resetDisplay() {
+    if (cardWrapper.hasChildNodes()) {
+        while(cardWrapper.firstChild) {
+            cardWrapper.removeChild(cardWrapper.lastChild);
+        }
+    }
+}
+
+function resetFormValues() {
+    const title = document.querySelector('#title');
+    const author = document.querySelector('#author');
+    const pages = document.querySelector('#pages');
+    const checkbox = document.querySelector('#status');
+    title.value = null;
+    author.value = null;
+    pages.value = null;
+    checkbox.checked = false;
+}
+
+addBookToLibrary();
+console.log(myLibrary);

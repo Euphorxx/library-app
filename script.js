@@ -47,18 +47,27 @@ function displayBook() {
         const title = document.createElement('p');
         card.appendChild(title);
         title.textContent = myLibrary[i].title;
+        title.classList.add('book-title');
 
         const author = document.createElement('p');
         card.appendChild(author);
         author.textContent = myLibrary[i].author;
+        author.classList.add('book-author')
 
         const pages = document.createElement('p');
         card.appendChild(pages);
         pages.textContent = myLibrary[i].pages;
+        pages.classList.add('book-pages')
 
-        const status = document.createElement('p');
+        const status = document.createElement('button');
         card.appendChild(status);
         status.textContent = myLibrary[i].status;
+        status.classList.add('book-status')
+
+        const removeBtn = document.createElement('button');
+        card.appendChild(removeBtn);
+        removeBtn.textContent = 'Delete';
+        removeBtn.classList.add('delete-btn')
     }
 }
 

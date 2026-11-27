@@ -13,26 +13,25 @@ function Book(title, author, pages, status) {
 
 const addBtn = document.querySelector('#add-btn');
 
-function addBookToLibrary() {
-    addBtn.addEventListener('click', function(e){
-        e.preventDefault();
-        const title = document.querySelector('#title');
-        const author = document.querySelector('#author');
-        const pages = document.querySelector('#pages');
-        const checkbox = document.querySelector('#status');
-        const status = checkbox.checked ? 'Read' : 'Not Read';
-        title.value = title.value.trim();
-        author.value = author.value.trim();
-        if (title.value.length > 1 && author.value.length > 1 && pages.value > 0 ) {
-            const book = new Book(title.value,author.value,pages.value,status);
-            myLibrary.push(book);
-            book.UUID = crypto.randomUUID();
-            displayBook();
-            resetFormValues();
-        } else
-            {alert('Please enter valid inputs')};
-    })
-};
+addBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    const title = document.querySelector('#title');
+    const author = document.querySelector('#author');
+    const pages = document.querySelector('#pages');
+    const checkbox = document.querySelector('#status');
+    const status = checkbox.checked ? 'Read' : 'Not Read';
+    title.value = title.value.trim();
+    author.value = author.value.trim();
+    if (title.value.length > 1 && author.value.length > 1 && pages.value > 0 ) {
+        const book = new Book(title.value,author.value,pages.value,status);
+        myLibrary.push(book);
+        book.UUID = crypto.randomUUID();
+        displayBook();
+        resetFormValues();
+    } else
+        {alert('Please enter valid inputs')};
+})
+
 
 const cardWrapper = document.querySelector('.cards-section');
 

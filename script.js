@@ -42,6 +42,7 @@ function displayBook() {
     for (let i = 0; i < myLibrary.length; i++) {
         const card = document.createElement('div');
         card.classList.add('card');
+        card.setAttribute('data-uuid',myLibrary[i].UUID);
         cardWrapper.appendChild(card);
 
         const title = document.createElement('p');

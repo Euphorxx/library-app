@@ -29,7 +29,7 @@ addBtn.addEventListener('click', function(e){
         displayBook();
         resetFormValues();
     } else
-        {alert('Please enter valid inputs')};
+        {alert('Please enter a valid input')};
 })
 
 
@@ -96,4 +96,17 @@ function resetFormValues() {
     checkbox.checked = false;
 }
 
-console.log(myLibrary);
+function toggleBookStatus(book) {
+    if (book.status == 'Read') {book.status = 'Not Read'}
+    else if (book.status == 'Not Read') {book.status = 'Read'}
+    displayBook();
+}
+
+cardWrapper.addEventListener('click', function(e) {
+    const hasBookStatusClass = e.target.classList.contains('book-status');
+    if (hasBookStatusClass) {
+            const cardId = e.target.parentElement.getAttribute('data-uuid');
+            const book = myLibrary.find(obj => obj.UUID === cardId);
+            toggleBookStatus(book);
+    }
+})

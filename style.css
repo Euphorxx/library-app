@@ -1,5 +1,155 @@
+@import url(https://fonts.bunny.net/css?family=eb-garamond:500);
+
 html, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+body {
+    font-family:'EB Garamond', serif;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: 80px 1fr;
+    height: 100vh;
+    background-color: #062045;
+    color:#fffaeb;
+}
+
+.heading {
+    justify-self: center;
+    align-self: center;
+    font-size: 30px;
+    color:#e37a8b;
+}
+
+form {
+    grid-row: 2 / 3;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    margin:20px;
+    margin-inline:40px;
+    gap:3px;
+}
+
+.cards-section::-webkit-scrollbar {
+    display: none;
+}
+
+input {
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border:none;
+    height: 20px;
+}
+
+.form-status-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.form-checkbox {
+    display: flex;
+    align-items:center;
+}
+
+input[type='checkbox'] {
+    display: block;
+    margin: 0;
+    padding: 0;
+    height: 22px;
+    width: 22px;
+    cursor: pointer;
+    accent-color: #f2c4ce;
+}
+
+
+.checkbox-label {
+    margin-left: 10px;
+}
+
+form button {
+    color:#062045;
+    background-color: #e37a8b;
+    border-radius: 5px;
+    border: none;
+    width: 70px;
+    font-family: serif;
+    font-weight: 600;
+    cursor: pointer;
+    padding-block: 12px;
+    padding-top: 14px;
+    line-height: 0px;
+}
+
+.cards-section {
+    grid-row: 1 / 3;
+    background-color: #f2c4ce;
+    overflow: scroll;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(min-content,max-content);
+    align-content: start;
+    padding:20px;
+    justify-content: center;
+    gap:20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: #062045;
+    height:fit-content;
+    width:320px;
+    border-radius: 10px;
+    padding: 10px;
+    padding-inline: 15px;
+    gap:5px;
+    word-wrap: break-all;
+    word-break: break-word;
+}
+
+.card * {
+    margin: 0;
+}
+
+button {
+    color:#062045;
+    background-color: #e37a8b;
+    border-radius: 5px;
+    border: none;
+    width: 70px;
+    font-family: serif;
+    font-weight: 600;
+    cursor: pointer;
+    padding-block: 14px;
+    padding-top: 15px;
+    line-height: 0px;
+    align-self: end;
+}
+
+.card-row2 {
+    display: flex;
+    margin-top:20px;
+    justify-content: space-between;
+}
+.book-title {
+    font-size: 22px;
+}
+
+.book-author {
+    font-size:14px;
+}
+
+.book-pages {
+    font-size: 18px;
+    margin-left: 0;
+    align-self: end;
+}
+
+.book-status {
+    margin-right: 10px;
 }

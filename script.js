@@ -54,22 +54,30 @@ function displayBook() {
         author.textContent = myLibrary[i].author;
         author.classList.add('book-author')
 
+        const cardRow2 = document.createElement('div');
+        cardRow2.classList.add('card-row2');
+        card.appendChild(cardRow2);
+
         const pages = document.createElement('p');
-        card.appendChild(pages);
-        pages.textContent = myLibrary[i].pages;
+        cardRow2.appendChild(pages);
+        pages.textContent = `Pages: ${myLibrary[i].pages}`;
         pages.classList.add('book-pages')
 
+        const cardBtns = document.createElement('div');
+        cardRow2.appendChild(cardBtns);
+        cardBtns.classList.add('card-btns');
+
         const status = document.createElement('button');
-        card.appendChild(status);
+        cardBtns.appendChild(status);
         status.textContent = myLibrary[i].status;
         status.classList.add('book-status')
 
         const removeBtn = document.createElement('button');
-        card.appendChild(removeBtn);
+        cardBtns.appendChild(removeBtn);
         removeBtn.textContent = 'Delete';
         removeBtn.classList.add('delete-btn')
         removeBtn.addEventListener('click',  function(e) {
-            const cardId = e.target.parentElement.getAttribute('data-uuid');
+            const cardId = e.target.parentElement.parentElement.parentElement.getAttribute('data-uuid');
             const bookIndex = myLibrary.findIndex(obj => obj.UUID === cardId);
             myLibrary.splice(bookIndex, 1);
             displayBook();
@@ -105,7 +113,7 @@ function toggleBookStatus(book) {
 cardWrapper.addEventListener('click', function(e) {
     const hasBookStatusClass = e.target.classList.contains('book-status');
     if (hasBookStatusClass) {
-            const cardId = e.target.parentElement.getAttribute('data-uuid');
+            const cardId = e.target.parentElement.parentElement.parentElement.getAttribute('data-uuid');
             const book = myLibrary.find(obj => obj.UUID === cardId);
             toggleBookStatus(book);
     }

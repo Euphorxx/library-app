@@ -8,6 +8,7 @@
     <title>Personal Library</title>
 </head>
 <body>
+    <div class="heading">Personal Library</div>
     <form method="POST">
         <label for="title">Title</label>
         <input type="text" id="title" name="title">
@@ -18,10 +19,13 @@
         <label for="pages">Pages</label>
         <input type="number" id="pages" name="pages">
 
-        <input type="checkbox" id="status" name="status">
-        <label for="status">Read</label>
-        
-        <button type="submit" id="add-btn">Add</button>
+        <div class="form-status-submit">
+            <div class="form-checkbox">
+                <input type="checkbox" id="status" name="status">
+                <label class="checkbox-label" for="status">Read</label>
+            </div>
+            <button type="submit" id="add-btn">Add</button>
+        </div>
     </form>
     <div class="cards-section"></div>
 </body>

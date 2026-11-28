@@ -9,17 +9,18 @@ html, body {
 body {
     font-family:'EB Garamond', serif;
     display: grid;
-    grid-template-columns: 300px 1fr;
-    grid-template-rows: 80px 1fr;
+    grid-template-columns: 450px 1fr;
+    grid-template-rows: 150px 1fr;
     height: 100vh;
     background-color: #062045;
     color:#fffaeb;
+    font-size: 30px;
 }
 
 .heading {
     justify-self: center;
     align-self: center;
-    font-size: 30px;
+    font-size: 50px;
     color:#e37a8b;
 }
 
@@ -30,7 +31,7 @@ form {
     align-self: start;
     margin:20px;
     margin-inline:40px;
-    gap:3px;
+    gap:6px;
 }
 
 .cards-section::-webkit-scrollbar {
@@ -41,7 +42,9 @@ input {
     margin-bottom: 10px;
     border-radius: 5px;
     border:none;
-    height: 20px;
+    height: 30px;
+    font-size: 20px;
+    padding-left: 10px;
 }
 
 .form-status-submit {
@@ -60,8 +63,8 @@ input[type='checkbox'] {
     display: block;
     margin: 0;
     padding: 0;
-    height: 22px;
-    width: 22px;
+    height: 32px;
+    width: 32px;
     cursor: pointer;
     accent-color: #f2c4ce;
 }
@@ -76,13 +79,14 @@ form button {
     background-color: #e37a8b;
     border-radius: 5px;
     border: none;
-    width: 70px;
+    width: 100px;
     font-family: serif;
     font-weight: 600;
     cursor: pointer;
-    padding-block: 12px;
-    padding-top: 14px;
+    padding-block: 20px;
+    padding-top: 24px;
     line-height: 0px;
+    font-size: 25px;
 }
 
 .cards-section {
@@ -103,9 +107,9 @@ form button {
     flex-direction: column;
     background-color: #062045;
     height:fit-content;
-    width:320px;
+    width:515px;
     border-radius: 10px;
-    padding: 10px;
+    padding: 15px;
     padding-inline: 15px;
     gap:5px;
     word-wrap: break-all;
@@ -121,35 +125,36 @@ button {
     background-color: #e37a8b;
     border-radius: 5px;
     border: none;
-    width: 70px;
+    width: 120px;
     font-family: serif;
     font-weight: 600;
     cursor: pointer;
-    padding-block: 14px;
-    padding-top: 15px;
+    padding-block: 22px;
+    padding-top: 24px;
     line-height: 0px;
     align-self: end;
+    font-size: 20px;
 }
 
 .card-row2 {
     display: flex;
-    margin-top:20px;
+    margin-top:30px;
     justify-content: space-between;
 }
 .book-title {
-    font-size: 22px;
+    font-size: 35px;
 }
 
 .book-author {
-    font-size:14px;
+    font-size:20px;
 }
 
 .book-pages {
-    font-size: 18px;
+    font-size: 28px;
     margin-left: 0;
     align-self: end;
 }
 
 .book-status {
-    margin-right: 10px;
+    margin-right: 15px;
 }

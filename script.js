@@ -68,6 +68,12 @@ function displayBook() {
         card.appendChild(removeBtn);
         removeBtn.textContent = 'Delete';
         removeBtn.classList.add('delete-btn')
+        removeBtn.addEventListener('click',  function(e) {
+            const cardId = e.target.parentElement.getAttribute('data-uuid');
+            const bookIndex = myLibrary.findIndex(obj => obj.UUID === cardId);
+            myLibrary.splice(bookIndex, 1);
+            displayBook();
+        })
     }
 }
 
@@ -90,5 +96,4 @@ function resetFormValues() {
     checkbox.checked = false;
 }
 
-addBookToLibrary();
 console.log(myLibrary);

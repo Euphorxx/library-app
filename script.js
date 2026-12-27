@@ -5,7 +5,8 @@ class Book {
         this.title = title;
         this.author = author;
         this.pages = pages;
-        this.status =  status
+        this.status =  status;
+        this.UUID = crypto.randomUUID();
     }
     
     static toggleBookStatus(book) {
@@ -28,7 +29,6 @@ addBtn.addEventListener('click', function(e){
     if (title.value.length > 1 && author.value.length > 1 && pages.value > 0 ) {
         const book = new Book(title.value,author.value,pages.value,status);
         myLibrary.push(book);
-        book.UUID = crypto.randomUUID();
         displayBook();
         resetFormValues();
     } else

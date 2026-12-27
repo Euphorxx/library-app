@@ -8,6 +8,10 @@ class Book {
         this.status =  status
     }
     
+    static toggleBookStatus(book) {
+        if (book.status == 'Read') {book.status = 'Not Read'}
+        else if (book.status == 'Not Read') {book.status = 'Read'}
+    }
 };
 
 const addBtn = document.querySelector('#add-btn');
@@ -103,17 +107,12 @@ function resetFormValues() {
     checkbox.checked = false;
 }
 
-function toggleBookStatus(book) {
-    if (book.status == 'Read') {book.status = 'Not Read'}
-    else if (book.status == 'Not Read') {book.status = 'Read'}
-    displayBook();
-}
-
 cardWrapper.addEventListener('click', function(e) {
     const hasBookStatusClass = e.target.classList.contains('book-status');
     if (hasBookStatusClass) {
             const cardId = e.target.parentElement.parentElement.parentElement.getAttribute('data-uuid');
             const book = myLibrary.find(obj => obj.UUID === cardId);
-            toggleBookStatus(book);
+            Book.toggleBookStatus(book);
+            displayBook();
     }
 })
